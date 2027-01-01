@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="xunit.v3" Version="4.0.4" />
+    <Using Include="Xunit" />
+    <ProjectReference Include="../../src/BudouX/BudouX.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="../../third_party/budoux/tests/quality/ja.tsv" Link="upstream-ja.tsv" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="game-ja.tsv" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

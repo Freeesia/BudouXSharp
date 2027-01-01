@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="src/BudouX/BudouX.csproj" />
+  <Project Path="src/ModelGenerator/ModelGenerator.csproj" />
+  <Project Path="tests/BudouX.Tests/BudouX.Tests.csproj" />
+</Solution>

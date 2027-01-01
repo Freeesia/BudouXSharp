@@ -1,0 +1,7 @@
+BudouX for .NET (unofficial port)
+Copyright 2027 Freeesia
+
+This product is a .NET port of BudouX (https://github.com/google/budoux) and
+contains tables converted from the models of BudouX.
+Copyright 2021 Google LLC
+Licensed under the Apache License, Version 2.0.

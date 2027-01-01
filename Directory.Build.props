@@ -1,0 +1,17 @@
+<Project>
+
+  <PropertyGroup>
+    <!-- The name of the package, the assembly and the GitHub repository. -->
+    <LibraryName>BudouXSharp</LibraryName>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <Version Condition="'$(Version)' == ''">0.0.0-local</Version>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+</Project>

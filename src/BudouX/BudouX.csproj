@@ -1,0 +1,42 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <AssemblyName>$(LibraryName)</AssemblyName>
+    <IsAotCompatible>true</IsAotCompatible>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <DebugType>embedded</DebugType>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <IsPackable>true</IsPackable>
+    <Description>An unofficial .NET port of BudouX, the line break organizer. Splits Japanese, Chinese and Thai text into phrases.</Description>
+    <Authors>Freeesia</Authors>
+    <PackageTags>budoux;japanese;chinese;thai;line-break;segmentation</PackageTags>
+    <RepositoryType>git</RepositoryType>
+    <RepositoryUrl>https://github.com/Freeesia/$(LibraryName).git</RepositoryUrl>
+    <PackageProjectUrl>https://github.com/Freeesia/$(LibraryName)</PackageProjectUrl>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="../../README.md;../../LICENSE;../../NOTICE" Pack="true" PackagePath="/" Visible="false" />
+    <InternalsVisibleTo Include="BudouX.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <BudouXModel Include="ja;zh-hans;zh-hant;th" />
+    <ModelInput Include="@(BudouXModel->'../../third_party/budoux/budoux/models/%(Identity).json')" />
+    <ModelInput Include="../../third_party/budoux/budoux/html_spec.json" />
+    <ProjectReference Include="../ModelGenerator/ModelGenerator.csproj" ReferenceOutputAssembly="false" OutputItemType="ModelGenerator" PrivateAssets="all" />
+  </ItemGroup>
+
+  <Target Name="GenerateModels" BeforeTargets="CoreCompile" DependsOnTargets="ResolveProjectReferences" Inputs="@(ModelInput);@(ModelGenerator)" Outputs="$(IntermediateOutputPath)Models.g.cs">
+    <Exec Command="&quot;$(DOTNET_HOST_PATH)&quot; exec &quot;@(ModelGenerator)&quot; &quot;$(IntermediateOutputPath)Models.g.cs&quot; @(ModelInput->'&quot;%(FullPath)&quot;', ' ')" />
+    <ItemGroup>
+      <Compile Include="$(IntermediateOutputPath)Models.g.cs" />
+      <FileWrites Include="$(IntermediateOutputPath)Models.g.cs" />
+    </ItemGroup>
+  </Target>
+
+</Project>
